@@ -26,8 +26,9 @@ const abilities = [
     {name: "みどりのまい", value: "TealDance"},
     {name: "ていさつしれい", value: "ReconDirective"},
     {name: "ルナサイクル", value: "LunarCycle"},
-    {name: "スカイドロー", value: "SkyDraw"},
-    {name: "ドンドンだいこ", value: "BoomGroove"}
+    {name: "ドンドンだいこ", value: "BoomGroove"},
+    {name: "とりひき", value: "Trade"},
+    {name: "メタルメーカー", value: "MetalMaker"}
 ];
 const ability_slots = [
     {id: "AbiA-select", label: "特性 A", value: "AbilityA"},
