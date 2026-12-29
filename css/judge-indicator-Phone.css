@@ -51,9 +51,6 @@
   }
 
   /* 部品単位 */
-  .h1-txt {
-    font-size: 20px;
-  }
   .openbtn{
     color: #e0e9ff;
     position: fixed;
@@ -65,16 +62,16 @@
       height:50px;
   }
   .help_text {
-    color: #e0e9ff;
-    position: relative;
     z-index: 9999;
     /*ボタンを最前面に*/
-    top: 24px;
-    left: 15vw;
-    font-size: 20px;
-    cursor: pointer;
-      width: 50px;
-      height:50px;
+    right: 58px;
+  }
+  .timer-text {
+    min-width: 76px;
+  }
+  .timer-btn {
+    margin-right: 5px;
+    padding: 0 7px;
   }
   .help_list {
     font-size: 16px;
