@@ -2,9 +2,11 @@
 const timer_minutes = 25;
 // 試合時間が0になると続けて始まる延長の時間
 const timer_extra_minutes = 3;
-// 試合時間の残りがこの分数になったらバイブレーションする。0は延長の開始
-const timer_alerts = [15, 10, 5, 0];
+// 試合時間の残りがこの分数になったらバイブレーションする
+const timer_alerts = [15, 10, 5];
 const timer_vibration = [500, 200, 500];
+// 試合時間と延長がそれぞれ0になったときは、区別できるよう長めに3回
+const timer_end_vibration = [800, 300, 800, 300, 800];
 // 開始を押したときの短い振動。振動が使える状態かをその場で確かめられる
 const timer_start_vibration = 200;
 
@@ -52,14 +54,13 @@ function timer_tick() {
         return;
     }
     var left = timer_remaining();
-    var reached = timer_alerts.some((m) => {
-        var alert_at = m * 60000 + timer_extra;
-        return timer_checked > alert_at && left <= alert_at;
-    });
-    timer_checked = left;
-    if (reached) {
+    var reached = (alert_at) => timer_checked > alert_at && left <= alert_at;
+    if (reached(timer_extra) || reached(0)) {
+        timer_vibrate(timer_end_vibration);
+    } else if (timer_alerts.some((m) => reached(m * 60000 + timer_extra))) {
         timer_vibrate(timer_vibration);
     }
+    timer_checked = left;
     if (left == 0) {
         timer_stop();
     }
