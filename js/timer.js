@@ -5,6 +5,8 @@ const timer_extra_minutes = 3;
 // 試合時間の残りがこの分数になったらバイブレーションする。0は延長の開始
 const timer_alerts = [15, 10, 5, 0];
 const timer_vibration = [500, 200, 500];
+// 開始を押したときの短い振動。振動が使える状態かをその場で確かめられる
+const timer_start_vibration = 200;
 
 // 試合時間と延長は続けて進むので、合計の残り時間1つで管理する
 const timer_extra = timer_extra_minutes * 60000;
@@ -37,6 +39,13 @@ function timer_draw() {
     timer_reset.disabled = timer_end !== null;
 }
 
+function timer_vibrate(pattern) {
+    // iPhoneのブラウザはvibrateに対応していない
+    if (navigator.vibrate) {
+        navigator.vibrate(pattern);
+    }
+}
+
 function timer_tick() {
     // 画面が裏にある間は振動できないので、判定を戻ってきたときまで持ち越す
     if (timer_end === null || document.hidden) {
@@ -48,9 +57,8 @@ function timer_tick() {
         return timer_checked > alert_at && left <= alert_at;
     });
     timer_checked = left;
-    // iPhoneのブラウザはvibrateに対応していない
-    if (reached && navigator.vibrate) {
-        navigator.vibrate(timer_vibration);
+    if (reached) {
+        timer_vibrate(timer_vibration);
     }
     if (left == 0) {
         timer_stop();
@@ -104,6 +112,7 @@ window.addEventListener("load", () => {
     timer_toggle.addEventListener("click", () => {
         if (timer_end === null) {
             timer_start();
+            timer_vibrate(timer_start_vibration);
         } else {
             timer_tick();   // 停止と同時に通知時刻を過ぎていた場合の取りこぼしを防ぐ
             if (timer_end !== null) {
